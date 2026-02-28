@@ -1,59 +1,26 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {MacaroonType} from "./types/macaroon.type";
 import {AdvantagesType} from "./types/advantages.type";
 import {FormType} from "./types/form-type";
+import {MacaroonService} from "./services/macaroon.service";
+import {CartService} from "./services/cart.service";
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
-export class AppComponent {
-  public macaroons: MacaroonType[] = [
-    {
-      image: 'macaroon1.png',
-      title: 'Макарун с малиной',
-      price: '1 шт. 1,70 руб',
-    },
-    {
-      image: 'macaroon2.png',
-      title: 'Макарун с манго',
-      price: '1 шт. 1,70 руб',
-    },
-    {
-      image: 'macaroon3.png',
-      title: 'Пирог с ванилью',
-      price: '1 шт. 1,70 руб',
-    },
-    {
-      image: 'macaroon4.png',
-      title: 'Пирог с фисташками',
-      price: '1 шт. 1,70 руб',
-    },
-  ];
+export class AppComponent implements OnInit {
+  public macaroons: MacaroonType[] = [];
 
-  public advantages: AdvantagesType[] = [
-    {
-      circle: 1,
-      title: 'Лучшие продукты',
-      description: 'Мы честно готовим макаруны только из натуральных и качественных продуктов. Мы не используем консерванты, ароматизаторы и красители.',
-    },
-    {
-      circle: 2,
-      title: 'Много вкусов',
-      description: 'Наша задача – предоставить вам широкое разнобразие вкусов. Вы удивитесь, но у нас более 70 вкусов пироженок',
-    },
-    {
-      circle: 3,
-      title: 'Бисквитное тесто',
-      description: 'Все пирожные готовятся на бисквитном тесте с качественным сливочным маслом 82,5%. В составе нет маргарина и дрожжей!'
-    },
-    {
-      circle: 4,
-      title: 'Честный продукт',
-      description: 'Вкус, качество и безопасность наших пирогов подтверждена декларацией о соответствии, которую мы получили 22.06.2016 г.'
-    }
-  ];
+  constructor(private macaroonService: MacaroonService, public cartService: CartService) {
+
+  }
+
+  ngOnInit() {
+
+    this.macaroons = this.macaroonService.getMacaroon();
+  }
 
   public formValues: FormType = {
     macaroonChoice: '',
@@ -68,11 +35,17 @@ export class AppComponent {
   public addToCart(macaroon: MacaroonType, target: HTMLElement): void {
     this.scrollTo(target);
     this.formValues.macaroonChoice = macaroon.title.toUpperCase();
+    this.cartService.count++;
+    const price: number = parseFloat(macaroon.price);
+    this.cartService.total = this.cartService.total + price;
+    alert(`${macaroon.title} добавлен в корзину!`);
   }
+
+
 
   public showPresent: boolean = true;
 
-  public phoneNumber: string = '+375 (29) 368-98-68';
+  public phoneNumber: string = '375293689868';
 
   public instagramLink: string = 'https://www.instagram.com/';
 

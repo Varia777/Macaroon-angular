@@ -1,0 +1,11 @@
+<div class="advantage-items">
+  <div class="advantage" *ngFor="let advantage of advantages">
+    <div class="advantage-circle">
+      {{ advantage.circle }}
+    </div>
+    <h3>{{ advantage.title }}</h3>
+    <div class="advantage-text">
+      {{ advantage.description | clipText: 95}}
+    </div>
+  </div>
+</div>

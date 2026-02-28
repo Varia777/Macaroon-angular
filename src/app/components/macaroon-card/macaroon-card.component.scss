@@ -1,0 +1,58 @@
+
+
+
+.macaroon {
+  max-width: 263px;
+  border: 2px solid rgb(255, 255, 255);
+  width: 263px;
+  border-radius: 20px;
+  position: relative;
+  padding: 104px 21px 27px 21px;
+  box-sizing: border-box;
+}
+
+.macaroon-image {
+  transition: transform 0.3s ease;
+}
+
+.macaroon:hover .macaroon-image {
+  transform: scale(1.1);
+}
+
+.macaroon-image {
+  position: absolute;
+  top: -60px;
+  left: 33px;
+}
+
+.macaroon h4 {
+  font-family: Tavolga, sans-serif;
+  font-size: 18px;
+  color: rgb(255, 255, 255);
+  text-align: center;
+}
+
+.macaroon-action {
+  display: flex;
+  margin-top: 26px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.macaroon-btn {
+  padding: 17px 29px 17px 30px;
+  width: 130px;
+  font-family: GilroyBold, sans-serif;
+  font-size: 16px;
+  line-height: 1;
+  color: rgb(255, 255, 255);
+  text-align: center;
+}
+
+.macaroon-price {
+  max-width: 58px;
+  font-family: GilroyRegular, sans-serif;
+  font-size: 15px;
+  color: rgb(255, 255, 255);
+  line-height: 1.7;
+}

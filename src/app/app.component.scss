@@ -107,24 +107,6 @@
   margin-top: 80px;
 }
 
-.btn {
-  background: linear-gradient(0deg, rgb(113,8,30) 0%, rgb(215,72,92) 100%);
-  box-sizing: border-box;
-  cursor: pointer;
-  outline: none;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-radius: 30px;
-  font-family: GilroyBold, sans-serif;
-  font-size: 18px;
-  color: rgb(255, 255, 255);
-  transition: all .5s;
-}
-
-.btn:hover {
-  box-shadow: 0 5px 9px 1px rgba(130, 19, 40, 0.5);
-}
 
 .main-info-btn {
   width: 240px;
@@ -202,49 +184,8 @@
   margin-top: 60px;
 }
 
-.advantage-items {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-  grid-column-gap: 86px;
-  margin-top: 83px;
-}
 
-.advantage {
-  max-width: 220px;
-}
-
-.advantage:hover .advantage-circle {
-  background-color: #eba8b1;
-  color: rgb(130, 19, 40);
-  transition: 0.5s;
-}
-
-.advantage-circle {
-  border-radius: 50%;
-  background-color: rgb(130, 19, 40);
-  width: 70px;
-  height: 70px;
-  font-family: GilroyBold, sans-serif;
-  font-size: 60px;
-  color: rgb(255, 255, 255);
-  text-align: center;
-  line-height: 1.75;
-}
-
-.advantage h3 {
-  font-family: GilroyExtraBold, sans-serif;
-  font-size: 20px;
-  color: rgb(51, 25, 7);
-  margin-top: 13px;
-}
-
-.advantage-text {
-  font-family: GilroyMedium, sans-serif;
-  font-size: 15px;
-  color: rgb(51, 25, 7);
-  line-height: 1.333;
-  margin-top: 20px;
-}
+// here
 
 .macaroons {
   padding: 120px 0;
@@ -259,65 +200,10 @@
   margin-bottom: 143px;
 }
 
+//macaroon items
 .macaroons-items {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
-}
-
-.macaroon {
-  max-width: 263px;
-  border: 2px solid rgb(255, 255, 255);
-  width: 263px;
-  border-radius: 20px;
-  position: relative;
-  padding: 104px 21px 27px 21px;
-  box-sizing: border-box;
-}
-
-.macaroon-image {
-  transition: transform 0.3s ease;
-}
-
-.macaroon:hover .macaroon-image {
-  transform: scale(1.1);
-}
-
-.macaroon-image {
-  position: absolute;
-  top: -60px;
-  left: 33px;
-}
-
-.macaroons-items h4 {
-  font-family: Tavolga, sans-serif;
-  font-size: 18px;
-  color: rgb(255, 255, 255);
-  text-align: center;
-}
-
-.macaroon-action {
-  display: flex;
-  margin-top: 26px;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.macaroon-btn {
-  padding: 17px 29px 17px 30px;
-  width: 130px;
-  font-family: GilroyBold, sans-serif;
-  font-size: 16px;
-  line-height: 1;
-  color: rgb(255, 255, 255);
-  text-align: center;
-}
-
-.macaroon-price {
-  max-width: 58px;
-  font-family: GilroyRegular, sans-serif;
-  font-size: 15px;
-  color: rgb(255, 255, 255);
-  line-height: 1.7;
 }
 
 .order .container {
@@ -442,9 +328,6 @@
 }
 
 .footer .container {
-  /*display: flex;*/
-  /*align-items: center;*/
-  /*justify-content: space-between;*/
   display: flex;
   grid-template-columns: 1fr 1fr 1fr;
   justify-content: space-between;
@@ -484,15 +367,16 @@
   height: 90px;
   border-radius: 50%;
   background: radial-gradient(50% 50% at 50% 50%, #7b0f24 0%, #b73449 100%);
-  overflow: hidden;
+  //overflow: hidden;
+  z-index: 10;
 }
 
 .present img {
-  padding: 18px;
+  padding: 20px;
 }
 
 .present-bar {
-  width: 168px;
+  min-width: 80px;
   font-family: GilroyMedium, sans-serif;
   font-size: 15px;
   color: rgb(119, 10, 29);
@@ -502,13 +386,18 @@
   line-height: 1.3;
   padding: 15px 12px 14px 11px;
   z-index: 2;
-  right: 140px;
+  position: absolute;
+  right: 110px;
   bottom: 37px;
   transform: translateY(100%);
   transition: 1s linear;
+
+  opacity: 0;
+  visibility: hidden;
 }
 
 .present-bar::after {
+
   content: " ";
   position: absolute;
   width: 10px;
@@ -517,8 +406,8 @@
   border-top: 2px solid rgb(119, 10,29);
   border-right: 2px solid rgb(119, 10,29);
   transform: rotate(45deg);
-  right: -8px;
-  top: 28px;
+  right: -7px;
+  top: 17px;
 }
 
 .present:hover {
@@ -526,9 +415,30 @@
 }
 
 .present:hover .present-bar {
-  display: block;
-  position: fixed;
+  opacity: 1;
+  visibility: visible;
   transform: translateY(0);
+}
+
+
+
+.order-count {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  height: 25px;
+  min-width: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: GilroyMedium, sans-serif;
+  font-size: 15px;
+  color: rgb(119, 10, 29);
+  border: 2px solid rgb(119, 10,29);
+  border-radius: 50%;
+  background: #ffefef;
+  line-height: 1.3;
+  z-index: 10;
 }
 
 .burger {
@@ -560,22 +470,6 @@
   .advantage-about {
     margin-bottom: 83px;
   }
-
-  .advantage-items {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    justify-items: center;
-    margin: auto;
-    max-width: 500px;
-    grid-column-gap: 54px;
-    grid-row-gap: 80px;
-  }
-
-  .advantage {
-    text-align: center;
-    justify-items: center;
-  }
-
 }
 
 /*768-1024*/
@@ -792,19 +686,6 @@
     margin-top: 40px;
     margin-bottom: 59px;
     font-size: 16px;
-  }
-
-  .advantage-items {
-    grid-column-gap: 15px;
-    grid-row-gap: 36px;
-  }
-
-  .advantage h3 {
-    font-size: 18px;
-  }
-
-  .advantage-text {
-    font-size: 13px;
   }
 
   .macaroons-items {

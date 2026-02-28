@@ -1,0 +1,14 @@
+
+  <div class="macaroon">
+    <div class="macaroon-image">
+      <img src="assets/images/{{macaroon.image}}">
+    </div>
+    <h4>{{ macaroon.title }}</h4>
+    <div class="macaroon-action">
+      <div class="macaroon-price">{{ +macaroon.price | currency: 'BYN' : 'руб.'}}</div>
+      <div class="btn macaroon-btn" buttonEffects (click)="addMacaroonToCart()">Заказать</div>
+    </div>
+  </div>
+
+
+<!--(click)="addToCart(macaroon, orderElement)"-->

@@ -34,7 +34,7 @@
       </ul>
     </nav>
     <div class="phone phone-header">
-      +375 (29) 368-98-68
+      {{ phoneNumber | formatPhone}}
     </div>
     <div class="burger" id="burger">
       <svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision"
@@ -55,7 +55,7 @@
         Побалуйте себя и своих близких самыми вкусными и ароматными домашними пироженками Macaroon!
       </div>
       <div class="main-info-action">
-        <button class="btn main-info-btn" (click)="scrollTo(macaroonsList)">Выбрать макарун</button>
+        <button class="btn main-info-btn" buttonEffects (click)="scrollTo(macaroonsList)">Выбрать макарун</button>
       </div>
     </div>
     <div class="main-image">
@@ -85,18 +85,9 @@
         <img src="assets/images/macaroon.png" alt="macaroon">
       </div>
     </div>
-    <div class="advantage-items" >
-      <div class="advantage" *ngFor="let advantage of advantages">
-        <div class="advantage-circle">
-          {{advantage.circle}}
-        </div>
-        <h3>{{ advantage.title }}</h3>
-        <div class="advantage-text">
-          {{advantage.description}}
-        </div>
-      </div>
 
-    </div>
+    <app-advantages></app-advantages>
+
   </div>
 </section>
 
@@ -104,16 +95,7 @@
   <div class="container">
     <h3>Выберите свой макарун</h3>
     <div class="macaroons-items">
-      <div class="macaroon" *ngFor="let macaroon of macaroons; let i = index;">
-        <div class="macaroon-image">
-          <img src="assets/images/{{macaroon.image}}" alt="macaroon {{i+1}}">
-        </div>
-        <h4>{{ macaroon.title }}</h4>
-        <div class="macaroon-action">
-          <div class="macaroon-price">{{ macaroon.price }}</div>
-          <div class="btn macaroon-btn" (click)="addToCart(macaroon, orderElement)">Заказать</div>
-        </div>
-      </div>
+      <macaroon-card *ngFor="let macaroon of macaroons" [macaroon]="macaroon" (addToCartEvent)="addToCart($event, orderElement)"></macaroon-card>
     </div>
   </div>
 </section>
@@ -136,13 +118,14 @@
       </div>
       <div class="order-choice">
         <h5>Ваш выбор</h5>
-        <input type="text" class="order-input" placeholder="Напишите, что хотите заказать..." [(ngModel)]="formValues.macaroonChoice">
+        <input type="text" class="order-input" placeholder="Напишите, что хотите заказать..."
+               [(ngModel)]="formValues.macaroonChoice">
       </div>
       <div class="order-form-data">
         <h5>Заполните данные для заказа</h5>
         <input type="text" class="order-input" placeholder="Ваше имя" [(ngModel)]="formValues.name">
         <input type="tel" class="order-input" placeholder="+375 (___) ___-__-__" [(ngModel)]="formValues.phone">
-        <button class="btn order-btn" (click)="createOrder()">Оформить заказ</button>
+        <button class="btn order-btn" buttonEffects (click)="createOrder()">Оформить заказ</button>
       </div>
       <div class="order-strawberry-three">
         <img src="assets/images/strawberry1.png" alt="strawberry1">
@@ -168,15 +151,16 @@
       <a class="instagram-text" [href]="instagramLink">Мы в Instagram</a>
     </div>
     <div class="phone footer-phone">
-      {{ phoneNumber }}
+      {{ phoneNumber | formatPhone}}
     </div>
   </div>
-  <div [class.present]="showPresent">
-    <img src="assets/images/present.png" alt="present">
-    <div class="present-bar">
-      Оформите заказ и получите подарок!
+  <div class="cart-wrapper">
+    <div [class.present]="showPresent">
+      <img src="assets/images/cart.png" alt="cart">
+      <div class="order-count">{{ cartService.count || '0' }}</div>
+      <div class="present-bar">
+        {{ cartService.total }} руб.
+      </div>
     </div>
   </div>
-
-
 </footer>
